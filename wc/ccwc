@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Run ccwc from anywhere. Build first with: mvn compile
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec java -cp "$DIR/target/classes" ccwc.Main "$@"

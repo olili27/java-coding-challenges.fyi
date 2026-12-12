@@ -1,0 +1,12 @@
+| Scenario | Input | Expected behavior |
+|---|---|---|
+| Count bytes | `-c file` | Print byte count |
+| Count lines | `-l file` | Print line count |
+| Count words | `-w file` | Print word count |
+| Count characters | `-m file` | Print character count |
+| Default behavior | `file` | Print lines, words, bytes, in that order |
+| Standard input | `-l` with piped input | Count input without a filename |
+| Empty file | Empty file | All counts should be zero |
+| Multiple flags | `-l -w file` | Print both requested counts |
+| Missing file | Invalid path | Report an error |
+| Empty input | stdin contains nothing | Return appropriate zero counts |
