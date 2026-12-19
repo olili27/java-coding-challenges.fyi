@@ -1,8 +1,11 @@
 package ccwc;
 
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Turns the command line into Options. Does not open files or count anything.
- *
  * Requirements: B1, B2, B3, B5 in req.txt.
  */
 public class ArgsParser {
@@ -18,6 +21,29 @@ public class ArgsParser {
         //  - Anything else is the file name.
         //  - No flags given -> LINES, WORDS, BYTES (B2).
         //  - Tip: collect flags in an EnumSet<Flag>.
-        throw new UnsupportedOperationException("TODO: ArgsParser.parse");
+//        throw new UnsupportedOperationException("TODO: ArgsParser.parse");
+
+        EnumSet<Flag> flagsOptions = EnumSet.noneOf(Flag.class);
+
+        String filenamesPassed = null;
+
+        for(String arg: args) {
+
+            if(arg.startsWith("-")) {
+                for(int index = 1; index < arg.length(); index++) {
+                    char letter = arg.charAt(index);
+                    Flag flag = Flag.fromLetter(letter).orElseThrow(() -> new CcwcException(String.format("invalid option -- '%c'", letter)));
+                    flagsOptions.add(flag);
+                }
+            } else {
+                filenamesPassed = arg;
+            }
+        }
+
+        if(flagsOptions.isEmpty()) {
+            flagsOptions = EnumSet.of(Flag.LINES, Flag.WORDS, Flag.BYTES);
+        }
+
+        return new Options(flagsOptions, filenamesPassed);
     }
 }

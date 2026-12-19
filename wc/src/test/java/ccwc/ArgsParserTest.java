@@ -1,13 +1,11 @@
 package ccwc;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import java.util.EnumSet;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Step 5. Requirements B1, B2, B3, B5. */
 @DisplayName("Step 5: ArgsParser")
@@ -42,7 +40,7 @@ class ArgsParserTest {
     void noFileMeansStdin() throws CcwcException {
         Options options = parser.parse(new String[] {"-l"});
         assertNull(options.fileName());
-        assertEquals(true, options.readsStdin());
+        assertTrue(options.readsStdin());
     }
 
     @Test
@@ -81,5 +79,21 @@ class ArgsParserTest {
         CcwcException e = assertThrows(CcwcException.class,
                 () -> parser.parse(new String[] {"-lzw"}));
         assertEquals("invalid option -- 'z'", e.getMessage());
+    }
+
+    @Test
+    void noFlagArgsPassedWithFilenameContainingHyphen() throws CcwcException{
+        Options options = parser.parse(new String[] {"hello-world.txt"});
+        assertEquals(EnumSet.of(Flag.LINES, Flag.WORDS, Flag.BYTES), options.flags());
+        assertFalse(options.readsStdin());
+        assertEquals("hello-world.txt", options.fileName());
+    }
+
+    @Test
+    void flagArgsPassedWithFilenameContainingHyphen () throws CcwcException {
+        Options options = parser.parse(new String[] {"-l", "-c", "hello-world.txt"});
+        assertEquals(EnumSet.of(Flag.LINES, Flag.BYTES), options.flags());
+        assertFalse(options.readsStdin());
+        assertEquals("hello-world.txt", options.fileName());
     }
 }
